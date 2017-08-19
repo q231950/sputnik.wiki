@@ -10,7 +10,8 @@ This will create a `eckey.pem` and `cert.der` and place it in the `~/.sputnik/se
 
 You may print out the key in a CloudKit understandable format. Copy the output and paste it as described in the **Storing the Server-to-Server Public Key and Getting the Key Identifier** section of [the reference](https://developer.apple.com/library/content/documentation/DataManagement/Conceptual/CloudKitWebServicesReference/SettingUpWebServices.html#//apple_ref/doc/uid/TP40015240-CH24-SW6)
 
-`./sputnik identity`
+Print your identity
+`./sputnik identity print`
 
 ## Store the CloudKit Key ID
 
