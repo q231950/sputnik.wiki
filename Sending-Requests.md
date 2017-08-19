@@ -10,15 +10,15 @@
 ### Post Requests
 
 ```go
+keymanager "github.com/q231950/sputnik/keymanager"
+requests "github.com/q231950/sputnik/requesthandling"
+
 keyManager := keymanager.New()
-containerID := "iCloud.com.elbedev.bish"
-subpath := "records/modify"
-database := "public"
 
-config := requesthandling.RequestConfig{Version: "1", ContainerID: containerID}
-requestManager := requesthandling.New(config, &keyManager, database)
+config := requesthandling.RequestConfig{Version: "1", ContainerID: "iCloud.com.elbedev.bish"}
+requestManager := requesthandling.New(config, &keyManager, "public")
 
-request, error := requestManager.PostRequest(subpath, json)
+request, error := requestManager.PostRequest("records/modify", json)
 client := &http.Client{}
 response, error := client.Do(request)
 ```
