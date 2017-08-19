@@ -11,8 +11,8 @@
 
 ```go
 import (
-	keymanager "github.com/q231950/sputnik/keymanager"
-	requests "github.com/q231950/sputnik/requesthandling"
+ keymanager "github.com/q231950/sputnik/keymanager"
+ requests "github.com/q231950/sputnik/requesthandling"
 )
 
 keyManager := keymanager.New()
