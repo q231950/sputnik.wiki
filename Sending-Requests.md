@@ -1,11 +1,8 @@
 ## The Sputnik Binary
 
-
-
+Planned API `./sputnik requests post --operation "records/modify" --json-path 'path/to/file.json'`
 
 ## The Sputnik Package
-
-### Get Requests
 
 ### Post Requests
 
@@ -24,3 +21,7 @@ request, error := requestManager.PostRequest("records/modify", json)
 client := &http.Client{}
 response, error := client.Do(request)
 ```
+
+### Get Requests
+
+not yet supported
