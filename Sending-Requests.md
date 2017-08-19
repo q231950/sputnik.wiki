@@ -10,8 +10,10 @@
 ### Post Requests
 
 ```go
-keymanager "github.com/q231950/sputnik/keymanager"
-requests "github.com/q231950/sputnik/requesthandling"
+import (
+	keymanager "github.com/q231950/sputnik/keymanager"
+	requests "github.com/q231950/sputnik/requesthandling"
+)
 
 keyManager := keymanager.New()
 
