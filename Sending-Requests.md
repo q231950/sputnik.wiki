@@ -7,26 +7,32 @@ Using the binary, you can send requests directly from the command line. In order
 ### Simple example for sending a post request:
 
 ```
-sputnik requests post -p '{"query": {"recordType":"City"}, "resultsLimit": 1}' -o query
+sputnik requests post -p '{"query": {"recordType":"City"}, "resultsLimit": 1}' -o query -c iCloud.com.elbedev.bishcommunity
 ```
 
 ### More elaborate example
 
 ```
-sputnik requests post -p '{"query": {"recordType":"City", "filterBy": [{"comparator": "EQUALS", "fieldName": "name", "fieldValue": {"value":"Tokyo"}}]}, "resultsLimit": 10}' -o query
+sputnik requests post -p '{"query": {"recordType":"City", "filterBy": [{"comparator": "EQUALS", "fieldName": "name", "fieldValue": {"value":"Tokyo"}}]}, "resultsLimit": 10}' -o query -c iCloud.com.elbedev.bishcommunity 
 ```
 
 ### Example with a json file
 
 ```
-sputnik requests post -j ./cmd/fixtures/sample_payload.json -o query
+sputnik requests post -j ./cmd/fixtures/sample_payload.json -o query -c iCloud.com.elbedev.bishcommunity
 ```
 
-These are the 3 useful parameters for the _post/get_ commands:
+### Required parameters for the _post/get_ commands:
 
 **-o query** marks the operation. As an example, for creating a record, the operation would be **modify**
+
+**-c iCloud.com...** marks the container to access
+
+*Specification of the query:*
  
 **-p '{"query": {"recordType":"City"}, "resultsLimit": 1}'** is the payload of the request
+
+or
 
 **-j './path/to/file.json'** would add a payload using a path to a file
 
@@ -48,8 +54,8 @@ import (
 
 keyManager := keymanager.New()
 
-config := requesthandling.RequestConfig{Version: "1", ContainerID: "iCloud.com..."}
-requestManager := requesthandling.New(config, &keyManager, "public")
+config := requesthandling.RequestConfig{Version: "1", ContainerID: "iCloud.com...", Database: "public"}
+requestManager := requesthandling.New(config, &keyManager)
 
 request, error := requestManager.PostRequest("modify", json)
 client := &http.Client{}
