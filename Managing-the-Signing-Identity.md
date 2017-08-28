@@ -4,11 +4,11 @@ Talking to CloudKit requires authentication. Luckily, there is a command to crea
 
 `./sputnik identity create`
 
-This will create a `eckey.pem` and `cert.der` and place it in the `~/.sputnik/secrets` folder.
+This will [create a certificate](https://github.com/q231950/sputnik/blob/master/keymanager/keymanager.go#L227-L246) and place it in the `~/.sputnik/secrets` folder.
 
 ## Add public key to CloudKit Dashboard
 
-You may print out the key in a CloudKit understandable format. Copy the output and paste it as described in the **Storing the Server-to-Server Public Key and Getting the Key Identifier** section of [the reference](https://developer.apple.com/library/content/documentation/DataManagement/Conceptual/CloudKitWebServicesReference/SettingUpWebServices.html#//apple_ref/doc/uid/TP40015240-CH24-SW6)
+You can print out the public key and paste the output as described in the **Storing the Server-to-Server Public Key and Getting the Key Identifier** section of [the reference](https://developer.apple.com/library/content/documentation/DataManagement/Conceptual/CloudKitWebServicesReference/SettingUpWebServices.html#//apple_ref/doc/uid/TP40015240-CH24-SW6)
 
 Print your identity
 `./sputnik identity print`
